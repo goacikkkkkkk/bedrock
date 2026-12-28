@@ -43,10 +43,10 @@ public class KratkiEsp implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.world == null || client.player == null) { kratki.clear(); return; }
-            if (wlaczony && licznik-- <= 0) { licznik = 40; skanuj(client); }
+            if (wlaczony && licznik-- <= 0) { licznik = 40; skanuj(client); client.player.sendMessage(Text.literal("[Kratki] znalezione: " + kratki.size()), true); }
         });
 
-        WorldRenderEvents.LAST.register(this::rysuj);
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(this::rysuj);
     }
 
     private int tryb(FabricClientCommandSource s, boolean a, boolean b) {
