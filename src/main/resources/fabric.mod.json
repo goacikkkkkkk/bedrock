@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "kratkiesp",
+  "version": "1.0.0",
+  "name": "Kratki ESP",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.kratki.KratkiEsp"] },
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.0", "fabric-api": "*" }
+}
